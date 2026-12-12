@@ -65,7 +65,7 @@ img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ul{list-style:none}
-.container{width:min(1180px,100% - 32px);margin-inline:auto}
+.container{width:min(var(--cw,1180px),100% - 32px);margin-inline:auto}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:8px}
 
@@ -1355,7 +1355,7 @@ html[lang="ta"] .nt-card p{font-size:clamp(14.5px,1.8vw,15.5px);line-height:2}
    ========================================================= */
 .hz{position:relative;--hp:0}
 .hz-pin{position:sticky;top:var(--hdr);height:calc(100svh - var(--hdr));overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(70% 60% at 80% 10%,#FFE6EC 0%,rgba(255,230,236,0) 65%),#fff}
-.hz-track{display:flex;align-items:stretch;gap:clamp(14px,2vw,24px);padding:0 max(16px,calc((100vw - 1180px) / 2));will-change:transform;transform:translate3d(calc(var(--hx,0) * -1px),0,0)}
+.hz-track{display:flex;align-items:stretch;gap:clamp(14px,2vw,24px);padding:0 max(16px,calc((100vw - var(--cw,1180px)) / 2));will-change:transform;transform:translate3d(calc(var(--hx,0) * -1px),0,0)}
 .hz-intro{flex:0 0 clamp(250px,78vw,400px);display:flex;flex-direction:column;justify-content:center;padding-right:10px}
 .hz-intro .sec-title{font-size:clamp(32px,7.4vw,54px)}
 .hz-intro p{color:var(--muted);margin-top:12px}
@@ -1379,7 +1379,7 @@ html[lang="ta"] .hz-body h3 em{font-style:normal}
 .hz-go svg{width:15px;height:15px;transition:transform .4s var(--ease)}
 .hz-card:hover .hz-go{transform:translateY(-2px)}
 .hz-card:hover .hz-go svg{transform:translateX(3px)}
-.hz-bar{position:relative;width:min(1180px,100% - 32px);height:3px;margin:clamp(18px,3svh,30px) auto 0;border-radius:3px;background:var(--line);overflow:hidden}
+.hz-bar{position:relative;width:min(var(--cw,1180px),100% - 32px);height:3px;margin:clamp(18px,3svh,30px) auto 0;border-radius:3px;background:var(--line);overflow:hidden}
 .hz-bar i{position:absolute;inset:0;background:var(--grad);transform:scaleX(var(--hp));transform-origin:left}
 .hz.static .hz-pin{position:relative;top:0;height:auto;padding:60px 0}
 .hz.static .hz-track{overflow-x:auto;transform:none;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
@@ -1601,6 +1601,70 @@ html[lang="ta"] .oc-txt p{line-height:1.55}
 /* instagram handle on small phones */
 @media (max-width:400px){.ig-head{gap:10px}.ig-av{width:48px}.ig-id b{font-size:12.5px}.ig-follow{padding:9px 13px;font-size:13px}}
 @media (max-width:370px){.ig-id b{font-size:12px}}
+
+/* =========================================================
+   SCREENS: large monitors, phones held sideways, very small phones
+   ========================================================= */
+/* ---- large monitors: wider page, larger type ---- */
+@media (min-width:1700px){
+  :root{--cw:1340px}
+  body{font-size:16.5px}
+  .h-title{font-size:92px}
+  .sec-title{font-size:56px}
+  .h-sub{font-size:19px;max-width:600px}
+  .sec-head{max-width:780px}
+  .sec-head p{font-size:18px}
+  .nav a{font-size:15.5px}
+  .btn{font-size:16px;padding:17px 30px}
+  html[lang="ta"] .h-title{font-size:64px}
+  html[lang="ta"] .sec-title{font-size:44px}
+  html[lang="ta"] .nav a{font-size:16px}
+  .arch{width:400px}
+  .h-wings{width:min(900px,170%)}
+}
+@media (min-width:2200px){
+  :root{--cw:1520px}
+  body{font-size:18px}
+  .h-title{font-size:112px}
+  .sec-title{font-size:66px}
+  .h-sub{font-size:21px;max-width:680px}
+  .sec-head{max-width:880px}
+  .sec-head p{font-size:19.5px}
+  .nav{gap:40px}
+  .nav a{font-size:17px}
+  .btn{font-size:17.5px;padding:19px 34px}
+  .kicker{font-size:13px}
+  html[lang="ta"] .h-title{font-size:76px}
+  html[lang="ta"] .sec-title{font-size:52px}
+  html[lang="ta"] .nav a{font-size:17.5px}
+  .arch{width:470px}
+  .h-wings{width:min(1060px,170%)}
+}
+/* ---- phones held sideways (short screens) ---- */
+@media (orientation:landscape) and (max-height:500px){
+  .h-title{font-size:clamp(32px,5.6vw,46px)}
+  html[lang="ta"] .h-title{font-size:clamp(26px,4.4vw,36px)}
+  .sec-title{font-size:clamp(26px,4.2vw,38px)}
+  html[lang="ta"] .sec-title{font-size:clamp(22px,3.4vw,30px)}
+}
+@media (orientation:landscape) and (max-height:500px) and (max-width:899px){
+  .story-grid{grid-template-columns:auto 1fr;gap:28px;justify-items:start}
+  .story-mirror{--mh:min(60svh,250px);justify-self:end}
+  .story-text{text-align:left}
+  .ch-stack{min-height:min(232px,60svh)}
+  .sch h3{font-size:clamp(22px,3.6vw,28px)}
+  .sch p{font-size:14px;line-height:1.6;margin-top:6px}
+  html[lang="ta"] .sch h3{font-size:clamp(18px,3vw,22px)}
+  html[lang="ta"] .sch p{font-size:13.5px;line-height:1.65}
+  .ch-prog{margin-top:8px}
+  .st-hint{display:none}
+}
+/* ---- very small phones: instagram card ---- */
+@media (max-width:360px){
+  .ig-head{flex-wrap:wrap}
+  .ig-id{flex:1 1 0}
+  .ig-follow{margin-left:0;width:100%}
+}
 </style>
 </head>
 

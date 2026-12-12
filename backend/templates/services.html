@@ -65,7 +65,7 @@ img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ul{list-style:none}
-.container{width:min(1180px,100% - 32px);margin-inline:auto}
+.container{width:min(var(--cw,1180px),100% - 32px);margin-inline:auto}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:8px}
 
@@ -1086,7 +1086,7 @@ html[lang="ta"] .qc-card h3{font-size:18px;font-weight:700;line-height:1.5}
 .oc-fg{stroke:url(#ocGrad);transition:stroke-dashoffset 1.6s var(--ease)}
 .oc-ring.closed .oc-fg{stroke:#E8C9D1}
 .oc-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.oc-mid b{font-family:var(--f-head);font-size:21px;line-height:1.1;color:var(--deep)}
+.oc-mid b{font-family:var(--f-head);font-size:16px;line-height:1;color:var(--deep);white-space:nowrap;letter-spacing:-.01em}
 .oc-mid small{font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-top:2px}
 html[lang="ta"] .oc-mid small{letter-spacing:0;text-transform:none;font-size:11.5px}
 .oc-txt b{display:flex;align-items:center;gap:8px;font-size:16px}
@@ -1355,7 +1355,7 @@ html[lang="ta"] .nt-card p{font-size:clamp(14.5px,1.8vw,15.5px);line-height:2}
    ========================================================= */
 .hz{position:relative;--hp:0}
 .hz-pin{position:sticky;top:var(--hdr);height:calc(100svh - var(--hdr));overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(70% 60% at 80% 10%,#FFE6EC 0%,rgba(255,230,236,0) 65%),#fff}
-.hz-track{display:flex;align-items:stretch;gap:clamp(14px,2vw,24px);padding:0 max(16px,calc((100vw - 1180px) / 2));will-change:transform;transform:translate3d(calc(var(--hx,0) * -1px),0,0)}
+.hz-track{display:flex;align-items:stretch;gap:clamp(14px,2vw,24px);padding:0 max(16px,calc((100vw - var(--cw,1180px)) / 2));will-change:transform;transform:translate3d(calc(var(--hx,0) * -1px),0,0)}
 .hz-intro{flex:0 0 clamp(250px,78vw,400px);display:flex;flex-direction:column;justify-content:center;padding-right:10px}
 .hz-intro .sec-title{font-size:clamp(32px,7.4vw,54px)}
 .hz-intro p{color:var(--muted);margin-top:12px}
@@ -1379,7 +1379,7 @@ html[lang="ta"] .hz-body h3 em{font-style:normal}
 .hz-go svg{width:15px;height:15px;transition:transform .4s var(--ease)}
 .hz-card:hover .hz-go{transform:translateY(-2px)}
 .hz-card:hover .hz-go svg{transform:translateX(3px)}
-.hz-bar{position:relative;width:min(1180px,100% - 32px);height:3px;margin:clamp(18px,3svh,30px) auto 0;border-radius:3px;background:var(--line);overflow:hidden}
+.hz-bar{position:relative;width:min(var(--cw,1180px),100% - 32px);height:3px;margin:clamp(18px,3svh,30px) auto 0;border-radius:3px;background:var(--line);overflow:hidden}
 .hz-bar i{position:absolute;inset:0;background:var(--grad);transform:scaleX(var(--hp));transform-origin:left}
 .hz.static .hz-pin{position:relative;top:0;height:auto;padding:60px 0}
 .hz.static .hz-track{overflow-x:auto;transform:none;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
@@ -1601,6 +1601,70 @@ html[lang="ta"] .oc-txt p{line-height:1.55}
 /* instagram handle on small phones */
 @media (max-width:400px){.ig-head{gap:10px}.ig-av{width:48px}.ig-id b{font-size:12.5px}.ig-follow{padding:9px 13px;font-size:13px}}
 @media (max-width:370px){.ig-id b{font-size:12px}}
+
+/* =========================================================
+   SCREENS: large monitors, phones held sideways, very small phones
+   ========================================================= */
+/* ---- large monitors: wider page, larger type ---- */
+@media (min-width:1700px){
+  :root{--cw:1340px}
+  body{font-size:16.5px}
+  .h-title{font-size:92px}
+  .sec-title{font-size:56px}
+  .h-sub{font-size:19px;max-width:600px}
+  .sec-head{max-width:780px}
+  .sec-head p{font-size:18px}
+  .nav a{font-size:15.5px}
+  .btn{font-size:16px;padding:17px 30px}
+  html[lang="ta"] .h-title{font-size:64px}
+  html[lang="ta"] .sec-title{font-size:44px}
+  html[lang="ta"] .nav a{font-size:16px}
+  .arch{width:400px}
+  .h-wings{width:min(900px,170%)}
+}
+@media (min-width:2200px){
+  :root{--cw:1520px}
+  body{font-size:18px}
+  .h-title{font-size:112px}
+  .sec-title{font-size:66px}
+  .h-sub{font-size:21px;max-width:680px}
+  .sec-head{max-width:880px}
+  .sec-head p{font-size:19.5px}
+  .nav{gap:40px}
+  .nav a{font-size:17px}
+  .btn{font-size:17.5px;padding:19px 34px}
+  .kicker{font-size:13px}
+  html[lang="ta"] .h-title{font-size:76px}
+  html[lang="ta"] .sec-title{font-size:52px}
+  html[lang="ta"] .nav a{font-size:17.5px}
+  .arch{width:470px}
+  .h-wings{width:min(1060px,170%)}
+}
+/* ---- phones held sideways (short screens) ---- */
+@media (orientation:landscape) and (max-height:500px){
+  .h-title{font-size:clamp(32px,5.6vw,46px)}
+  html[lang="ta"] .h-title{font-size:clamp(26px,4.4vw,36px)}
+  .sec-title{font-size:clamp(26px,4.2vw,38px)}
+  html[lang="ta"] .sec-title{font-size:clamp(22px,3.4vw,30px)}
+}
+@media (orientation:landscape) and (max-height:500px) and (max-width:899px){
+  .story-grid{grid-template-columns:auto 1fr;gap:28px;justify-items:start}
+  .story-mirror{--mh:min(60svh,250px);justify-self:end}
+  .story-text{text-align:left}
+  .ch-stack{min-height:min(232px,60svh)}
+  .sch h3{font-size:clamp(22px,3.6vw,28px)}
+  .sch p{font-size:14px;line-height:1.6;margin-top:6px}
+  html[lang="ta"] .sch h3{font-size:clamp(18px,3vw,22px)}
+  html[lang="ta"] .sch p{font-size:13.5px;line-height:1.65}
+  .ch-prog{margin-top:8px}
+  .st-hint{display:none}
+}
+/* ---- very small phones: instagram card ---- */
+@media (max-width:360px){
+  .ig-head{flex-wrap:wrap}
+  .ig-id{flex:1 1 0}
+  .ig-follow{margin-left:0;width:100%}
+}
 </style>
 </head>
 
@@ -2573,7 +2637,7 @@ Object.assign(I18N.ta, {"br_more": "மணப்பெண் ஸ்டுடி�
 
 /* Contact page text */
 Object.assign(I18N.en, {"ct_kicker": "Contact us", "ct_title": "We'd love to <em>see you.</em>", "ct_sub": "Call, WhatsApp or simply walk in. We're open every day, near the 4th Gate, Thoothukudi.", "ct_near": "Near 4th Gate", "ct_who": "Women &amp; girls", "qc_call_t": "Call us", "qc_call_a": "Tap to call", "qc_wa_t": "WhatsApp", "qc_wa_s": "Chat with us instantly", "qc_wa_a": "Start chat", "qc_visit_t": "Visit us", "qc_visit_s": "Near 4th Gate, Toovipuram", "qc_visit_a": "See map", "qc_time_t": "Timings", "qc_time_a": "Live status", "ct_vk": "Find us", "ct_vt": "Visit our <em>salon</em>", "ct_land_l": "Landmark", "ct_land": "Near 4th Gate, Thoothukudi", "ct_open_t": "We're open now", "ct_closed_t": "We're closed now", "ct_closes": "Closes in {t}", "ct_opens": "Opens in {t}", "ct_h": "h", "ct_m": "min", "ct_today": "Today: 10 AM – 9 PM", "ct_all": "Open all 7 days", "ct_now": "Time now", "ct_share": "Share location", "ct_rate": "Rate us on Google", "ct_copied": "Location link copied ✨", "ct_share_msg": "Cheap & Best – Women's Salon, near 4th Gate, Thoothukudi. Location: {u}", "cf_kicker": "Send a message", "cf_title": "Book or ask us anything", "cf_text": "Fill in the form and we'll open WhatsApp with your message ready to send.", "cf_phone": "Phone number", "cf_phone_ph": "10-digit mobile number", "cf_phone_err": "Please enter a valid 10-digit number", "cf_type": "Enquiry type", "cf_type_ph": "Select enquiry type", "cf_t1": "Appointment", "cf_t2": "Bridal enquiry", "cf_t3": "Service question", "cf_t4": "Feedback", "cf_t5": "Other", "cf_date": "Preferred date", "cf_slot": "Preferred time", "cf_s1": "Morning", "cf_s2": "Afternoon", "cf_s3": "Evening", "cf_msg": "Your message", "cf_msg_ph": "Tell us what you need…", "cf_note": "We'll reply on WhatsApp during salon hours.", "cf_ok_t": "Your message is ready!", "cf_ok_s": "Just press send in WhatsApp. We'll get back to you soon.", "cf_again": "Send another message", "wa_contact": "Hello Cheap & Best!\nName: {n}\nPhone: {p}\nEnquiry: {k}\nPreferred date: {d}\nPreferred time: {s}\nMessage: {m}", "cq_kicker": "Good to know", "cq_title": "Quick <em>answers</em>", "cq1_q": "Do I need an appointment?", "cq1_a": "Walk-ins are always welcome. We recommend booking on WhatsApp so you don't have to wait.", "cq2_q": "Who can visit the salon?", "cq2_a": "Cheap &amp; Best is a salon for women and girls.", "cq3_q": "Which payment methods do you accept?", "cq3_a": "We accept cash and UPI (GPay, PhonePe, Paytm and others).", "cq4_q": "What are your timings?", "cq4_a": "We're open every day, 10 AM to 9 PM, including Sundays.", "cq5_q": "Where exactly are you located?", "cq5_a": "Anna Nager 12, 18/4, V.V.D Main Road, Toovipuram, near the 4th Gate, Thoothukudi. Tap Get Directions to navigate.", "cq6_q": "How do I book?", "cq6_a": "Use the form on this page, tap any Book button, or message us on WhatsApp at +91 80562 64979."});
-Object.assign(I18N.ta, {"ct_kicker": "தொடர்புக்கு", "ct_title": "உங்களைச் <em>சந்திக்க ஆவலாக இருக்கிறோம்.</em>", "ct_sub": "அழையுங்கள், வாட்ஸ்அப் செய்யுங்கள், அல்லது நேரடியாக வாருங்கள். தூத்துக்குடி 4வது கேட் அருகில், தினமும் திறந்திருக்கிறோம்.", "ct_near": "4வது கேட் அருகில்", "ct_who": "பெண்கள் &amp; சிறுமிகள்", "qc_call_t": "அழையுங்கள்", "qc_call_a": "அழைக்கத் தொடவும்", "qc_wa_t": "வாட்ஸ்அப்", "qc_wa_s": "உடனே எங்களுடன் பேசுங்கள்", "qc_wa_a": "சாட் தொடங்கு", "qc_visit_t": "நேரில் வாருங்கள்", "qc_visit_s": "4வது கேட் அருகில், தூவிபுரம்", "qc_visit_a": "வரைபடம் பார்க்க", "qc_time_t": "நேரம்", "qc_time_a": "நேரலை நிலை", "ct_vk": "எங்களைக் கண்டறியுங்கள்", "ct_vt": "எங்கள் <em>சலூனுக்கு</em> வாருங்கள்", "ct_land_l": "அடையாளம்", "ct_land": "4வது கேட் அருகில், தூத்துக்குடி", "ct_open_t": "இப்போது திறந்திருக்கிறோம்", "ct_closed_t": "இப்போது மூடப்பட்டுள்ளது", "ct_closes": "மூட இன்னும் {t} உள்ளது", "ct_opens": "திறக்க இன்னும் {t} உள்ளது", "ct_h": "மணி", "ct_m": "நிமிடம்", "ct_today": "இன்று: காலை 10 – இரவு 9", "ct_all": "வாரம் 7 நாட்களும் திறப்பு", "ct_now": "தற்போதைய நேரம்", "ct_share": "இருப்பிடத்தைப் பகிர", "ct_rate": "Google-இல் மதிப்பிடுங்கள்", "ct_copied": "இருப்பிட இணைப்பு நகலெடுக்கப்பட்டது ✨", "ct_share_msg": "சீப் & பெஸ்ட் – மகளிர் அழகு நிலையம், 4வது கேட் அருகில், தூத்துக்குடி. இருப்பிடம்: {u}", "cf_kicker": "செய்தி அனுப்புங்கள்", "cf_title": "முன்பதிவு செய்யுங்கள் அல்லது எதையும் கேளுங்கள்", "cf_text": "படிவத்தை நிரப்புங்கள், உங்கள் செய்தியுடன் வாட்ஸ்அப் திறக்கும்.", "cf_phone": "தொலைபேசி எண்", "cf_phone_ph": "10 இலக்க மொபைல் எண்", "cf_phone_err": "சரியான 10 இலக்க எண்ணை உள்ளிடவும்", "cf_type": "விசாரணை வகை", "cf_type_ph": "வகையைத் தேர்வுசெய்க", "cf_t1": "முன்பதிவு", "cf_t2": "மணப்பெண் விசாரணை", "cf_t3": "சேவை பற்றிய கேள்வி", "cf_t4": "கருத்து", "cf_t5": "மற்றவை", "cf_date": "விருப்பமான தேதி", "cf_slot": "விருப்பமான நேரம்", "cf_s1": "காலை", "cf_s2": "மதியம்", "cf_s3": "மாலை", "cf_msg": "உங்கள் செய்தி", "cf_msg_ph": "உங்களுக்கு என்ன தேவை என்று சொல்லுங்கள்…", "cf_note": "சலூன் நேரத்தில் வாட்ஸ்அப்பில் பதிலளிப்போம்.", "cf_ok_t": "உங்கள் செய்தி தயார்!", "cf_ok_s": "வாட்ஸ்அப்பில் அனுப்பு பொத்தானை அழுத்துங்கள். விரைவில் பதிலளிப்போம்.", "cf_again": "மற்றொரு செய்தி அனுப்ப", "wa_contact": "வணக்கம் சீப் & பெஸ்ட்!\nபெயர்: {n}\nதொலைபேசி: {p}\nவிசாரணை: {k}\nவிருப்பமான தேதி: {d}\nவிருப்பமான நேரம்: {s}\nசெய்தி: {m}", "cq_kicker": "தெரிந்துகொள்ளுங்கள்", "cq_title": "விரைவான <em>பதில்கள்</em>", "cq1_q": "முன்பதிவு அவசியமா?", "cq1_a": "நேரடியாக வருபவர்களை எப்போதும் வரவேற்கிறோம். காத்திருக்காமல் இருக்க வாட்ஸ்அப்பில் முன்பதிவு செய்யப் பரிந்துரைக்கிறோம்.", "cq2_q": "சலூனுக்கு யார் வரலாம்?", "cq2_a": "சீப் &amp; பெஸ்ட் பெண்களுக்கும் சிறுமிகளுக்குமான அழகு நிலையம்.", "cq3_q": "எந்த முறைகளில் பணம் செலுத்தலாம்?", "cq3_a": "பணம் மற்றும் UPI (GPay, PhonePe, Paytm போன்றவை) ஏற்றுக்கொள்கிறோம்.", "cq4_q": "உங்கள் நேரம் என்ன?", "cq4_a": "ஞாயிறு உட்பட தினமும் காலை 10 முதல் இரவு 9 வரை திறந்திருக்கிறோம்.", "cq5_q": "நீங்கள் சரியாக எங்கே இருக்கிறீர்கள்?", "cq5_a": "அண்ணா நகர் 12, 18/4, வி.வி.டி மெயின் ரோடு, தூவிபுரம், 4வது கேட் அருகில், தூத்துக்குடி. வழிகாட்டலுக்கு \"வழி காட்டு\" பொத்தானைத் தொடவும்.", "cq6_q": "எப்படி முன்பதிவு செய்வது?", "cq6_a": "இந்தப் பக்கத்தில் உள்ள படிவத்தைப் பயன்படுத்துங்கள், ஏதேனும் முன்பதிவு பொத்தானைத் தொடுங்கள், அல்லது +91 80562 64979 என்ற எண்ணில் வாட்ஸ்அப் செய்யுங்கள்."});
+Object.assign(I18N.ta, {"ct_kicker": "தொடர்புக்கு", "ct_title": "உங்களைச் <em>சந்திக்க ஆவலாக இருக்கிறோம்.</em>", "ct_sub": "அழையுங்கள், வாட்ஸ்அப் செய்யுங்கள், அல்லது நேரடியாக வாருங்கள். தூத்துக்குடி 4வது கேட் அருகில், தினமும் திறந்திருக்கிறோம்.", "ct_near": "4வது கேட் அருகில்", "ct_who": "பெண்கள் &amp; சிறுமிகள்", "qc_call_t": "அழையுங்கள்", "qc_call_a": "அழைக்கத் தொடவும்", "qc_wa_t": "வாட்ஸ்அப்", "qc_wa_s": "உடனே எங்களுடன் பேசுங்கள்", "qc_wa_a": "சாட் தொடங்கு", "qc_visit_t": "நேரில் வாருங்கள்", "qc_visit_s": "4வது கேட் அருகில், தூவிபுரம்", "qc_visit_a": "வரைபடம் பார்க்க", "qc_time_t": "நேரம்", "qc_time_a": "நேரலை நிலை", "ct_vk": "எங்களைக் கண்டறியுங்கள்", "ct_vt": "எங்கள் <em>சலூனுக்கு</em> வாருங்கள்", "ct_land_l": "அடையாளம்", "ct_land": "4வது கேட் அருகில், தூத்துக்குடி", "ct_open_t": "இப்போது திறந்திருக்கிறோம்", "ct_closed_t": "இப்போது மூடப்பட்டுள்ளது", "ct_closes": "மூட இன்னும் {t} உள்ளது", "ct_opens": "திறக்க இன்னும் {t} உள்ளது", "ct_h": "மணி", "ct_m": "நிமிடம்", "ct_today": "இன்று: காலை 10 – இரவு 9", "ct_all": "வாரம் 7 நாட்களும் திறப்பு", "ct_now": "இப்போது", "ct_share": "இருப்பிடத்தைப் பகிர", "ct_rate": "Google-இல் மதிப்பிடுங்கள்", "ct_copied": "இருப்பிட இணைப்பு நகலெடுக்கப்பட்டது ✨", "ct_share_msg": "சீப் & பெஸ்ட் – மகளிர் அழகு நிலையம், 4வது கேட் அருகில், தூத்துக்குடி. இருப்பிடம்: {u}", "cf_kicker": "செய்தி அனுப்புங்கள்", "cf_title": "முன்பதிவு செய்யுங்கள் அல்லது எதையும் கேளுங்கள்", "cf_text": "படிவத்தை நிரப்புங்கள், உங்கள் செய்தியுடன் வாட்ஸ்அப் திறக்கும்.", "cf_phone": "தொலைபேசி எண்", "cf_phone_ph": "10 இலக்க மொபைல் எண்", "cf_phone_err": "சரியான 10 இலக்க எண்ணை உள்ளிடவும்", "cf_type": "விசாரணை வகை", "cf_type_ph": "வகையைத் தேர்வுசெய்க", "cf_t1": "முன்பதிவு", "cf_t2": "மணப்பெண் விசாரணை", "cf_t3": "சேவை பற்றிய கேள்வி", "cf_t4": "கருத்து", "cf_t5": "மற்றவை", "cf_date": "விருப்பமான தேதி", "cf_slot": "விருப்பமான நேரம்", "cf_s1": "காலை", "cf_s2": "மதியம்", "cf_s3": "மாலை", "cf_msg": "உங்கள் செய்தி", "cf_msg_ph": "உங்களுக்கு என்ன தேவை என்று சொல்லுங்கள்…", "cf_note": "சலூன் நேரத்தில் வாட்ஸ்அப்பில் பதிலளிப்போம்.", "cf_ok_t": "உங்கள் செய்தி தயார்!", "cf_ok_s": "வாட்ஸ்அப்பில் அனுப்பு பொத்தானை அழுத்துங்கள். விரைவில் பதிலளிப்போம்.", "cf_again": "மற்றொரு செய்தி அனுப்ப", "wa_contact": "வணக்கம் சீப் & பெஸ்ட்!\nபெயர்: {n}\nதொலைபேசி: {p}\nவிசாரணை: {k}\nவிருப்பமான தேதி: {d}\nவிருப்பமான நேரம்: {s}\nசெய்தி: {m}", "cq_kicker": "தெரிந்துகொள்ளுங்கள்", "cq_title": "விரைவான <em>பதில்கள்</em>", "cq1_q": "முன்பதிவு அவசியமா?", "cq1_a": "நேரடியாக வருபவர்களை எப்போதும் வரவேற்கிறோம். காத்திருக்காமல் இருக்க வாட்ஸ்அப்பில் முன்பதிவு செய்யப் பரிந்துரைக்கிறோம்.", "cq2_q": "சலூனுக்கு யார் வரலாம்?", "cq2_a": "சீப் &amp; பெஸ்ட் பெண்களுக்கும் சிறுமிகளுக்குமான அழகு நிலையம்.", "cq3_q": "எந்த முறைகளில் பணம் செலுத்தலாம்?", "cq3_a": "பணம் மற்றும் UPI (GPay, PhonePe, Paytm போன்றவை) ஏற்றுக்கொள்கிறோம்.", "cq4_q": "உங்கள் நேரம் என்ன?", "cq4_a": "ஞாயிறு உட்பட தினமும் காலை 10 முதல் இரவு 9 வரை திறந்திருக்கிறோம்.", "cq5_q": "நீங்கள் சரியாக எங்கே இருக்கிறீர்கள்?", "cq5_a": "அண்ணா நகர் 12, 18/4, வி.வி.டி மெயின் ரோடு, தூவிபுரம், 4வது கேட் அருகில், தூத்துக்குடி. வழிகாட்டலுக்கு \"வழி காட்டு\" பொத்தானைத் தொடவும்.", "cq6_q": "எப்படி முன்பதிவு செய்வது?", "cq6_a": "இந்தப் பக்கத்தில் உள்ள படிவத்தைப் பயன்படுத்துங்கள், ஏதேனும் முன்பதிவு பொத்தானைத் தொடுங்கள், அல்லது +91 80562 64979 என்ற எண்ணில் வாட்ஸ்அப் செய்யுங்கள்."});
 
 /* About page + Home explore text */
 Object.assign(I18N.en, {"ab_kicker": "About us", "ab_title": "Our story, <em>your glow.</em>", "ab_sub": "Cheap &amp; Best was born from one simple belief: every woman deserves to look and feel beautiful, without worrying about the price.", "ab_since": "Since {y}", "ab_p2": "1000+ happy customers", "st_k": "Our story", "st_t": "From a small dream to <em>Thoothukudi&#8217;s favourite</em>", "st_hint": "Scroll to light up our story", "ch_l1": "Chapter 1 · {y}", "ch_t1": "It started with a dream", "ch_d1": "In {y}, Cheap &amp; Best opened its doors in Toovipuram with one simple idea: a salon where every woman in Thoothukudi could enjoy premium care without worrying about the bill.", "ch_l2": "Chapter 2 · Our promise", "ch_t2": "Cheap in price, best in care", "ch_d2": "Our name is our promise. &#8220;Cheap&#8221; means honest prices every family can afford. &#8220;Best&#8221; means skilled hands, clean tools and care we are proud of.", "ch_l3": "Chapter 3 · Growing", "ch_t3": "Growing with every smile", "ch_d3": "From a simple haircut to complete bridal looks, we grew with our customers. Today we offer 25 beauty services and have welcomed 1000+ happy customers.", "ch_l4": "Chapter 4 · Today", "ch_t4": "A place to feel beautiful", "ch_d4": "Open every day from 10 AM to 9 PM, Cheap &amp; Best is a calm, women-only space near the 4th Gate, where every visit ends with a smile.", "nm_k": "The name", "nm_t": "Why <em>Cheap &amp; Best?</em>", "nm_c": "CHEAP", "nm_c_s": "Honest prices every family can afford.", "nm_b": "BEST", "nm_b_s": "Premium care, skilled hands and spotless hygiene.", "nm_line": "Together, they mean <b>the best service at the lowest price.</b>", "fw_1": "Affordable.", "fw_2": "Hygienic.", "fw_3": "Skilled.", "fw_4": "Beautiful.", "pr_k": "Our promise", "pr_t": "Premium beauty at prices <em>every woman can afford.</em>", "ab_years": "Years of care", "nt_k": "A note from us", "nt_t": "Written with <em>love</em>", "nt_hi": "Dear beautiful,", "nt_p1": "When you walk into Cheap &amp; Best, you are not just another appointment. You are our guest, and every minute of your visit is about making you feel cared for.", "nt_p2": "We began with one simple promise: premium beauty should never be out of reach. So we keep our prices honest, our tools spotless and our hands gentle, whether it is a quick trim or your wedding day.", "nt_p3": "Thank you for trusting us with your smile. We can&#8217;t wait to see you glow.", "nt_bye": "With love,", "ig_k": "Follow our glow", "ig_t": "See us on <em>Instagram</em>", "ig_s": "Fresh looks, happy smiles and beauty tips, shared straight from our salon.", "ig_bio": "Women&#8217;s salon · Thoothukudi", "ig_follow": "Follow", "ig_btn": "Follow us on Instagram", "ab_cta_k": "Come, say hello", "ab_cta_t": "We&#8217;d love to be part of your beauty story.", "ab_cta_s": "Walk in any day from 10 AM to 9 PM, or book your slot on WhatsApp.", "ab_visit": "Visit us", "ab_read": "Read our story", "hz_k": "Explore", "hz_t": "A world of <em>beauty</em>", "hz_s": "Scroll to explore our 7 beauty categories.", "hz_go": "Explore", "hz_all": "See all 25 services"});
