@@ -9,6 +9,7 @@ Works in two places without any change:
 import os
 from pathlib import Path
 
+import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
@@ -106,11 +107,23 @@ WSGI_APPLICATION = "config.wsgi.application"
 # ------------------------------------------------------------------
 # Database
 # ------------------------------------------------------------------
+# Supabase PostgreSQL (Session pooler). The full connection string lives ONLY in
+# backend/.env on your laptop and in Render > Environment, never on GitHub:
+#   DATABASE_URL=postgresql://postgres.<project-ref>:<password>@aws-...pooler.supabase.com:5432/postgres
+DATABASE_URL = os.environ.get("DATABASE_URL")
+if not DATABASE_URL:
+    raise ImproperlyConfigured(
+        "DATABASE_URL is missing. Add the Supabase Session pooler connection string "
+        "to backend/.env (laptop) or Render > Environment (live site)."
+    )
+
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    }
+    "default": dj_database_url.parse(
+        DATABASE_URL,
+        conn_max_age=60,            # reuse a connection for up to 60 seconds
+        conn_health_checks=True,    # reconnect automatically if Supabase closed it
+        ssl_require=True,           # always encrypted
+    )
 }
 
 
