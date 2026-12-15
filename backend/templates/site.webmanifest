@@ -1,0 +1,13 @@
+{% load static %}{
+  "name": "Cheap & Best Women's Salon",
+  "short_name": "Cheap & Best",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FFFFFF",
+  "theme_color": "#E8566F",
+  "icons": [
+    {"src": "{% static 'main/icons/icon-192.png' %}", "sizes": "192x192", "type": "image/png"},
+    {"src": "{% static 'main/icons/icon-512.png' %}", "sizes": "512x512", "type": "image/png"},
+    {"src": "{% static 'main/icons/icon-maskable-512.png' %}", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

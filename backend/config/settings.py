@@ -59,6 +59,11 @@ ALLOWED_HOSTS += env_list("ALLOWED_HOSTS")
 CSRF_TRUSTED_ORIGINS = ["https://*.onrender.com"]
 CSRF_TRUSTED_ORIGINS += ["https://" + host for host in env_list("ALLOWED_HOSTS")]
 
+# SEO: the one real address of the website. Set this on Render ONLY after the domain
+# opens correctly:  CANONICAL_HOST = cheapandbestwomensalon.in
+# Then the onrender.com and www addresses send visitors to it (permanent redirect).
+CANONICAL_HOST = os.environ.get("CANONICAL_HOST", "").strip()
+
 
 # ------------------------------------------------------------------
 # Application definition
@@ -72,6 +77,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "main.middleware.CanonicalHostMiddleware",       # onrender.com / www  ->  cheapandbestwomensalon.in
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",

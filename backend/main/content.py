@@ -27,6 +27,17 @@ _last_good = None
 _down_until = 0.0
 
 
+def _alt(saved, name, kind):
+    """Photo description for Google and screen readers. The dashboard saves just the
+    name, so add what it is and where: "Hair Spa at Cheap & Best women's salon, Thoothukudi"."""
+    saved = (saved or "").strip()
+    if saved and saved.lower() != (name or "").strip().lower():
+        return saved
+    if kind == "category":
+        return "%s services at Cheap & Best women's salon, Thoothukudi" % name
+    return "%s at Cheap & Best women's salon, Thoothukudi" % name
+
+
 # ----------------------------------------------------------------------
 # 1. Read raw rows (plain dicts)
 # ----------------------------------------------------------------------
@@ -105,7 +116,7 @@ def build_context(raw):
         cat = {
             "slug": c["slug"], "name_en": c["name_en"], "desc_en": c["desc_en"],
             "heading_html": mark_safe(_heading_html(heading_en)),
-            "image_url": c["image_url"], "image_alt": c["image_alt"], "image_position": c["image_position"] or "center",
+            "image_url": c["image_url"], "image_alt": _alt(c["image_alt"], c["name_en"], "category"), "image_position": c["image_position"] or "center",
             "count": len(items),
             "count_key": "n_service" if len(items) == 1 else "n_services",
             "count_word": "service" if len(items) == 1 else "services",
@@ -118,7 +129,7 @@ def build_context(raw):
             sv = {
                 "slug": s["slug"], "cat_slug": c["slug"], "cat_heading_html": cat["heading_html"],
                 "name_en": s["name_en"], "desc_en": s["desc_en"], "icon_svg": icon_svg(s["icon"]),
-                "image_url": s["image_url"], "image_alt": s["image_alt"], "image_position": s["image_position"] or "center",
+                "image_url": s["image_url"], "image_alt": _alt(s["image_alt"], s["name_en"], "service"), "image_position": s["image_position"] or "center",
                 "delay": ("%.2f" % ((j % 3) * .07)).rstrip("0").rstrip(".") or "0",
             }
             en["s_" + s["slug"]] = _esc(s["name_en"]); ta["s_" + s["slug"]] = _esc(s["name_ta"] or s["name_en"])

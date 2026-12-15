@@ -1,0 +1,32 @@
+{% load static %}<title>{{ seo_title }}</title>
+<meta name="description" content="{{ seo_description }}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{{ seo_url }}">
+<!-- Icon in the browser tab, on Google results and on phone home screens -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="{% static 'main/icons/icon-192.png' %}">
+<link rel="icon" type="image/png" sizes="96x96" href="{% static 'main/icons/icon-96.png' %}">
+<link rel="apple-touch-icon" sizes="180x180" href="{% static 'main/icons/apple-touch-icon.png' %}">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="application-name" content="Cheap &amp; Best">
+<meta name="apple-mobile-web-app-title" content="Cheap &amp; Best">
+<meta name="geo.region" content="IN-TN">
+<meta name="geo.placename" content="Thoothukudi">
+<!-- Link preview on WhatsApp, Instagram, Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cheap &amp; Best Women's Salon">
+<meta property="og:locale" content="en_IN">
+<meta property="og:locale:alternate" content="ta_IN">
+<meta property="og:title" content="{{ seo_title }}">
+<meta property="og:description" content="{{ seo_description }}">
+<meta property="og:url" content="{{ seo_url }}">
+<meta property="og:image" content="{{ seo_image }}">
+<meta property="og:image:width" content="{{ seo_image_w }}">
+<meta property="og:image:height" content="{{ seo_image_h }}">
+<meta property="og:image:alt" content="Cheap &amp; Best, affordable women's salon in Thoothukudi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ seo_title }}">
+<meta name="twitter:description" content="{{ seo_description }}">
+<meta name="twitter:image" content="{{ seo_image }}">
+<!-- Business details for Google (schema.org) -->
+<script type="application/ld+json">{{ seo_schema }}</script>
