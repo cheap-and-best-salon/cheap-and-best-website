@@ -1,4 +1,4 @@
-"""Services, categories and reviews stored in Supabase.
+"""Services, categories, reviews and bridal packages stored in Supabase.
 
 The main website only READS them:
   * managed = False   -> Django never creates or changes these tables
@@ -88,4 +88,27 @@ class Review(ReadOnlyModel):
     class Meta:
         managed = False
         db_table = "reviews"
+        ordering = ["sort_order", "id"]
+
+
+class BridalPackage(ReadOnlyModel):
+    slug = models.SlugField(unique=True)
+    tag_en = models.TextField(blank=True)
+    tag_ta = models.TextField(blank=True)
+    title_en = models.TextField()
+    title_ta = models.TextField(blank=True)
+    desc_en = models.TextField(blank=True)
+    desc_ta = models.TextField(blank=True)
+    points_en = models.TextField(blank=True)     # one point per line
+    points_ta = models.TextField(blank=True)
+    wa_en = models.TextField(blank=True)         # WhatsApp message (plain text)
+    wa_ta = models.TextField(blank=True)
+    icon = models.TextField(blank=True)
+    is_featured = models.BooleanField(default=False)
+    sort_order = models.IntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        managed = False
+        db_table = "bridal_packages"
         ordering = ["sort_order", "id"]

@@ -1,39 +1,42 @@
-"""Loads services, categories and reviews from Supabase for every page.
+"""Loads services, categories, reviews and bridal packages from Supabase.
 
 * Read only: this file never writes to the database.
-* Cached for 5 minutes, so most visits do not touch the database at all.
-* If Supabase cannot be reached, the last good copy is used, and if the site has
-  just started, the bundled fallback_content.json (the original content) is used.
+* Instant: every page visit reads the latest content, so anything saved in the
+  admin dashboard shows on the website straight away.
+* If Supabase cannot be reached, the last good copy is used (and, right after the
+  site starts, the bundled fallback_content.json). While Supabase is down the site
+  waits 30 seconds between retries, so pages stay fast.
 """
 import html
 import json
 import logging
 import re
+import time
 from pathlib import Path
 
-from django.core.cache import cache
 from django.utils.safestring import mark_safe
 
 from .icons import icon_svg
-from .models import Review, Service, ServiceCategory
+from .models import BridalPackage, Review, Service, ServiceCategory
 
 log = logging.getLogger(__name__)
 
-CACHE_KEY = "cb_site_content_v1"
-CACHE_SECONDS = 300          # 5 minutes
-RETRY_SECONDS = 60           # after a database error, try again in 1 minute
+RETRY_SECONDS = 30
 FALLBACK_FILE = Path(__file__).with_name("fallback_content.json")
 _last_good = None
+_down_until = 0.0
 
 
 # ----------------------------------------------------------------------
-# 1. Read raw rows (plain dicts, easy to cache)
+# 1. Read raw rows (plain dicts)
 # ----------------------------------------------------------------------
 CAT_FIELDS = ["id", "slug", "name_en", "name_ta", "heading_en", "heading_ta", "desc_en", "desc_ta",
               "image_url", "image_alt", "image_position", "sort_order"]
 SVC_FIELDS = ["id", "slug", "name_en", "name_ta", "desc_en", "desc_ta", "icon",
               "image_url", "image_alt", "image_position", "in_ticker", "ticker_order", "sort_order"]
 REV_FIELDS = ["id", "page", "customer_name", "text_en", "text_ta", "tag_en", "tag_ta", "rating", "sort_order"]
+PKG_FIELDS = ["id", "slug", "tag_en", "tag_ta", "title_en", "title_ta", "desc_en", "desc_ta",
+              "points_en", "points_ta", "wa_en", "wa_ta", "icon", "is_featured", "sort_order"]
 
 
 def _from_database():
@@ -45,7 +48,8 @@ def _from_database():
         row["cat"] = row.pop("category__slug")
         svcs.append(row)
     revs = list(Review.objects.filter(is_active=True).order_by("sort_order", "id").values(*REV_FIELDS))
-    return {"categories": cats, "services": svcs, "reviews": revs}
+    pkgs = list(BridalPackage.objects.filter(is_active=True).order_by("sort_order", "id").values(*PKG_FIELDS))
+    return {"categories": cats, "services": svcs, "reviews": revs, "packages": pkgs}
 
 
 def _from_fallback_file():
@@ -53,19 +57,16 @@ def _from_fallback_file():
 
 
 def get_raw_content():
-    global _last_good
-    raw = cache.get(CACHE_KEY)
-    if raw is not None:
-        return raw
-    try:
-        raw = _from_database()
-        _last_good = raw
-        cache.set(CACHE_KEY, raw, CACHE_SECONDS)
-    except Exception:                      # database down, wrong password, network ...
-        log.exception("Could not load website content from Supabase; using the saved copy.")
-        raw = _last_good or _from_fallback_file()
-        cache.set(CACHE_KEY, raw, RETRY_SECONDS)
-    return raw
+    global _last_good, _down_until
+    if time.monotonic() >= _down_until:
+        try:
+            raw = _from_database()
+            _last_good = raw
+            return raw
+        except Exception:                  # database down, wrong password, network ...
+            log.exception("Could not load website content from Supabase; using the saved copy.")
+            _down_until = time.monotonic() + RETRY_SECONDS
+    return _last_good or _from_fallback_file()
 
 
 # ----------------------------------------------------------------------
@@ -138,6 +139,29 @@ def build_context(raw):
         reviews[r["page"]].append({"n": _esc(name), "i": _esc(initials), "svc": t, "k": k,
                                    "r": max(1, min(5, int(r.get("rating") or 5)))})
 
+    packages = []
+    for n, p in enumerate(raw.get("packages", [])):
+        k = p["slug"]
+        title_en, title_ta = p["title_en"], p["title_ta"] or p["title_en"]
+        en[k + "_tag"] = _esc(p["tag_en"]);   ta[k + "_tag"] = _esc(p["tag_ta"] or p["tag_en"])
+        en[k + "_t"] = _esc(title_en);        ta[k + "_t"] = _esc(title_ta)
+        en[k + "_d"] = _esc(p["desc_en"]);    ta[k + "_d"] = _esc(p["desc_ta"] or p["desc_en"])
+        pts_en = [x.strip() for x in (p["points_en"] or "").splitlines() if x.strip()]
+        pts_ta = [x.strip() for x in (p["points_ta"] or "").splitlines() if x.strip()]
+        points = []
+        for i, txt in enumerate(pts_en, 1):
+            key = "%s_l%d" % (k, i)
+            en[key] = _esc(txt); ta[key] = _esc(pts_ta[i - 1] if i <= len(pts_ta) else txt)
+            points.append({"key": key, "text": txt})
+        # WhatsApp messages are plain text (not HTML)
+        en["wa_" + k] = p["wa_en"] or "Hello Cheap & Best! I'd like to enquire about %s." % title_en
+        ta["wa_" + k] = p["wa_ta"] or "வணக்கம் சீப் & பெஸ்ட்! %s பற்றி விசாரிக்க விரும்புகிறேன்." % title_ta
+        packages.append({
+            "slug": k, "tag_en": p["tag_en"], "title_en": title_en, "desc_en": p["desc_en"], "points": points,
+            "icon_svg": icon_svg(p["icon"] or "crown"), "featured": bool(p["is_featured"]),
+            "delay": ("%.2f" % (n * .1)).rstrip("0").rstrip(".") or "0",
+        })
+
     shown = {s["slug"] for s in services}
     tick_rows = sorted((s for s in raw["services"] if s.get("in_ticker") and s["slug"] in shown),
                        key=lambda s: s.get("ticker_order") or 0)        # stable: keeps page order for ties
@@ -154,6 +178,9 @@ def build_context(raw):
         "ticker": _js(ticker),
         "reviews_home": _js(reviews["home"]),
         "reviews_bridal": _js(reviews["bridal"]),
+        "packages": packages,
+        "pk_count": len(packages),
+        "pk_grid_class": "n%d" % min(len(packages), 3),
         "i18n_en": _js(en),
         "i18n_ta": _js(ta),
     }

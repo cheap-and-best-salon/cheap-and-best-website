@@ -656,5 +656,58 @@
    "rating": 5,
    "sort_order": 60
   }
+ ],
+ "packages": [
+  {
+   "id": 1,
+   "slug": "pk2",
+   "tag_en": "Before the wedding",
+   "tag_ta": "திருமணத்திற்கு முன்",
+   "title_en": "Bridal Care",
+   "title_ta": "மணப்பெண் பராமரிப்பு",
+   "desc_en": "Prepare your skin and hair in the weeks before your wedding, so you glow naturally on the day.",
+   "desc_ta": "திருமண நாளில் இயற்கையாக ஜொலிக்க, அதற்கு முந்தைய வாரங்களில் உங்கள் சருமத்தையும் முடியையும் தயார் செய்யுங்கள்.",
+   "points_en": "Facials, skin care & skin treatments\nHair spa & scalp care\nWaxing, manicure & pedicure\nEyebrow beautification",
+   "points_ta": "ஃபேஷியல், சரும பராமரிப்பு & சரும சிகிச்சைகள்\nஹேர் ஸ்பா & ஸ்கால்ப் பராமரிப்பு\nவாக்ஸிங், மெனிக்யூர் & பெடிக்யூர்\nபுருவ அழகுபடுத்தல்",
+   "wa_en": "Hello Cheap & Best! I'd like to enquire about Bridal Care before my wedding.",
+   "wa_ta": "வணக்கம் சீப் & பெஸ்ட்! திருமணத்திற்கு முந்தைய மணப்பெண் பராமரிப்பு பற்றி விசாரிக்க விரும்புகிறேன்.",
+   "icon": "leaf",
+   "is_featured": false,
+   "sort_order": 10
+  },
+  {
+   "id": 2,
+   "slug": "pk1",
+   "tag_en": "The big day",
+   "tag_ta": "திருமண நாள்",
+   "title_en": "Bridal Make-up",
+   "title_ta": "மணப்பெண் மேக்கப்",
+   "desc_en": "Your complete wedding-day look, created with care so you glow in person and in every photo.",
+   "desc_ta": "நேரிலும் ஒவ்வொரு புகைப்படத்திலும் நீங்கள் ஜொலிக்கும்படி, அக்கறையுடன் உருவாக்கப்படும் முழுமையான திருமண நாள் தோற்றம்.",
+   "points_en": "Bridal make-up for your wedding day\nBridal hairstyling to complete the look\nA look planned around your outfit and jewellery",
+   "points_ta": "திருமண நாளுக்கான மணப்பெண் மேக்கப்\nதோற்றத்தை நிறைவு செய்யும் மணப்பெண் ஹேர் ஸ்டைலிங்\nஉங்கள் ஆடை, நகைகளுக்கு ஏற்ப திட்டமிட்ட தோற்றம்",
+   "wa_en": "Hello Cheap & Best! I'd like to enquire about Bridal Make-up.",
+   "wa_ta": "வணக்கம் சீப் & பெஸ்ட்! மணப்பெண் மேக்கப் பற்றி விசாரிக்க விரும்புகிறேன்.",
+   "icon": "lipstick",
+   "is_featured": true,
+   "sort_order": 20
+  },
+  {
+   "id": 3,
+   "slug": "pk3",
+   "tag_en": "Bride's family",
+   "tag_ta": "மணப்பெண்ணின் குடும்பம்",
+   "title_en": "Family Make-up",
+   "title_ta": "குடும்பத்தினருக்கு மேக்கப்",
+   "desc_en": "Make-up for mother, sisters, relatives and friends, so everyone looks beautiful together.",
+   "desc_ta": "அம்மா, சகோதரிகள், உறவினர்கள், தோழிகள் என அனைவரும் ஒன்றாக அழகாகத் தோன்ற மேக்கப்.",
+   "points_en": "Make-up for anyone in the bride's family\nHairstyling for family members\nBook together with the bride",
+   "points_ta": "மணப்பெண்ணின் குடும்பத்தில் யாருக்கும் மேக்கப்\nகுடும்பத்தினருக்கு ஹேர் ஸ்டைலிங்\nமணப்பெண்ணுடன் சேர்த்து முன்பதிவு செய்யலாம்",
+   "wa_en": "Hello Cheap & Best! I'd like to enquire about make-up for my family.",
+   "wa_ta": "வணக்கம் சீப் & பெஸ்ட்! என் குடும்பத்தினருக்கான மேக்கப் பற்றி விசாரிக்க விரும்புகிறேன்.",
+   "icon": "people",
+   "is_featured": false,
+   "sort_order": 30
+  }
  ]
 }

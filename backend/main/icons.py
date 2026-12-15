@@ -30,6 +30,12 @@ IC = {
  'ext':'<path d="M5 4h14"/><path d="M8 4v6c0 4.5-2 6.5-2 10"/><path d="M12 4v7c0 4.5-1 6.5-1 9"/><path d="M16 4v6c0 4.5 2 6.5 2 10"/>',
 }
 
+# extra icons used by bridal packages
+IC.setdefault("crown", '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/>')
+IC.setdefault("people", '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.6c3 .1 5.5 2.1 5.5 5.4"/>')
+IC.setdefault("ring", '<circle cx="12" cy="15" r="6"/><path d="M9 4h6l-1.5 4h-3z"/>')
+
+
 def icon_svg(name):
     """Return the inline SVG for an icon name; unknown names fall back to 'sparkle'."""
     body = IC.get(name) or IC.get("sparkle", "")

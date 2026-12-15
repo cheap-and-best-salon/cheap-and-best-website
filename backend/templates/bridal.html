@@ -1665,6 +1665,7 @@ html[lang="ta"] .oc-txt p{line-height:1.55}
   .ig-id{flex:1 1 0}
   .ig-follow{margin-left:0;width:100%}
 }
+.pk-grid.n1{max-width:470px;margin-left:auto;margin-right:auto}@media (min-width:960px){.pk-grid.n1{grid-template-columns:1fr}.pk-grid.n2{grid-template-columns:repeat(2,1fr);max-width:900px;margin-left:auto;margin-right:auto}}
 </style>
 </head>
 
@@ -1894,53 +1895,20 @@ html[lang="ta"] .oc-txt p{line-height:1.55}
       <h2 class="sec-title" data-i18n="pk_title">Choose what <em>you need</em></h2>
       <p data-i18n="pk_sub">Every bride is different, so every package is made for you. Tell us your plans on WhatsApp and we'll share the details.</p>
     </div>
-    <div class="pk-grid">
-      <article class="pk-card reveal" style="--d:0s">
+    <div class="pk-grid {{ pk_grid_class }}">
+{% for p in packages %}      <article class="pk-card reveal{% if p.featured %} feat{% endif %}" style="--d:{{ p.delay }}s">
         <div class="pk-top">
-          <span class="pk-med" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l8-8"/></svg></span>
-          <span class="pk-tag" data-i18n="pk2_tag">Before the wedding</span>
+          <span class="pk-med" aria-hidden="true">{{ p.icon_svg }}</span>
+          <span class="pk-tag" data-i18n="{{ p.slug }}_tag">{{ p.tag_en }}</span>
         </div>
-        <h3 data-i18n="pk2_t">Bridal Care</h3>
-        <p data-i18n="pk2_d">Prepare your skin and hair in the weeks before your wedding, so you glow naturally on the day.</p>
+        <h3 data-i18n="{{ p.slug }}_t">{{ p.title_en }}</h3>
+        <p data-i18n="{{ p.slug }}_d">{{ p.desc_en }}</p>
         <ul class="pk-list">
-          <li data-i18n="pk2_l1">Facials, skin care &amp; skin treatments</li>
-          <li data-i18n="pk2_l2">Hair spa &amp; scalp care</li>
-          <li data-i18n="pk2_l3">Waxing, manicure &amp; pedicure</li>
-          <li data-i18n="pk2_l4">Eyebrow beautification</li>
-        </ul>
-        <a href="#" class="btn btn-primary" data-wa="msg" data-msg="wa_pk2"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="pk_btn">Enquire on WhatsApp</span></a>
+{% for pt in p.points %}          <li data-i18n="{{ pt.key }}">{{ pt.text }}</li>
+{% endfor %}        </ul>
+        <a href="#" class="btn {% if p.featured %}btn-white{% else %}btn-primary{% endif %}" data-wa="msg" data-msg="wa_{{ p.slug }}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="pk_btn">Enquire on WhatsApp</span></a>
       </article>
-
-      <article class="pk-card reveal feat" style="--d:0.1s">
-        <div class="pk-top">
-          <span class="pk-med" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8v-8H8z"/><path d="M9.5 14V8.5L14.5 5v9"/></svg></span>
-          <span class="pk-tag" data-i18n="pk1_tag">The big day</span>
-        </div>
-        <h3 data-i18n="pk1_t">Bridal Make-up</h3>
-        <p data-i18n="pk1_d">Your complete wedding-day look, created with care so you glow in person and in every photo.</p>
-        <ul class="pk-list">
-          <li data-i18n="pk1_l1">Bridal make-up for your wedding day</li>
-          <li data-i18n="pk1_l2">Bridal hairstyling to complete the look</li>
-          <li data-i18n="pk1_l3">A look planned around your outfit and jewellery</li>
-        </ul>
-        <a href="#" class="btn btn-white" data-wa="msg" data-msg="wa_pk1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="pk_btn">Enquire on WhatsApp</span></a>
-      </article>
-
-      <article class="pk-card reveal" style="--d:0.2s">
-        <div class="pk-top">
-          <span class="pk-med" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.6c3 .1 5.5 2.1 5.5 5.4"/></svg></span>
-          <span class="pk-tag" data-i18n="pk3_tag">Bride's family</span>
-        </div>
-        <h3 data-i18n="pk3_t">Family Make-up</h3>
-        <p data-i18n="pk3_d">Make-up for mother, sisters, relatives and friends, so everyone looks beautiful together.</p>
-        <ul class="pk-list">
-          <li data-i18n="pk3_l1">Make-up for anyone in the bride's family</li>
-          <li data-i18n="pk3_l2">Hairstyling for family members</li>
-          <li data-i18n="pk3_l3">Book together with the bride</li>
-        </ul>
-        <a href="#" class="btn btn-primary" data-wa="msg" data-msg="wa_pk3"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="pk_btn">Enquire on WhatsApp</span></a>
-      </article>
-    </div>
+{% endfor %}    </div>
     <p class="pk-note reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span data-i18n="pk_note">Prices are shared on enquiry. An advance is taken when you confirm your booking.</span></p>
   </div>
 </section>
@@ -2154,9 +2122,8 @@ html[lang="ta"] .oc-txt p{line-height:1.55}
             <span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/></svg></span>
             <select id="brPkg" required>
               <option value="" data-i18n="bf_pkg_ph">Select a package</option>
-              <option value="pk1_t" data-i18n="pk1_t">Bridal Make-up</option>
-              <option value="pk2_t" data-i18n="pk2_t">Bridal Care</option>
-              <option value="pk3_t" data-i18n="pk3_t">Family Make-up</option>
+{% for p in packages %}              <option value="{{ p.slug }}_t" data-i18n="{{ p.slug }}_t">{{ p.title_en }}</option>
+{% endfor %}
               <option value="bf_all" data-i18n="bf_all">All of these</option>
             </select>
           </div>
@@ -2211,9 +2178,8 @@ html[lang="ta"] .oc-txt p{line-height:1.55}
         </div>
       </div>
     </div>
-    <div class="f-bottom">
+    <div class="f-bottom" style="justify-content:center">
       <span data-i18n="f_copy">© 2026 Cheap &amp; Best. All rights reserved.</span>
-      <span><span data-i18n="f_credit">Website by</span> <b>AJ Technologies</b></span>
     </div>
   </div>
 </footer>

@@ -118,6 +118,7 @@ DATABASES = {
         ssl_require=True,           # always encrypted
     )
 }
+DATABASES["default"].setdefault("OPTIONS", {})["connect_timeout"] = 5   # never hang if Supabase is slow
 
 
 # ------------------------------------------------------------------
@@ -156,7 +157,7 @@ if not DEBUG:
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# Content is cached in memory for 5 minutes (see main/content.py).
+# Content is read fresh on every visit (see main/content.py), so dashboard changes show instantly.
 CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache", "LOCATION": "cb-site"}}
 
 LOGGING = {
