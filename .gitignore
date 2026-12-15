@@ -1,8 +1,11 @@
-﻿backend/.env
-backend/venv/
-backend/__pycache__/
-backend/**/__pycache__/
-*.py[cod]
-backend/db.sqlite3
-backend/staticfiles/
-backend/staticfiles/
+﻿# secrets - never upload
+.env
+
+# local python
+venv/
+__pycache__/
+*.pyc
+
+# generated
+staticfiles/
+db.sqlite3

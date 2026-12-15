@@ -1,17 +1,27 @@
 from django.shortcuts import render
 
+from .content import site_context
+
+
+def _page(request, template):
+    return render(request, template, site_context())
+
 
 def home(request):
-    return render(request, "index.html")
+    return _page(request, "index.html")
+
 
 def services(request):
-    return render(request, "services.html")    
+    return _page(request, "services.html")
+
 
 def bridal(request):
-    return render(request, "bridal.html")
+    return _page(request, "bridal.html")
+
 
 def about(request):
-    return render(request, "about.html")    
+    return _page(request, "about.html")
+
 
 def contact(request):
-    return render(request, "contact.html")
+    return _page(request, "contact.html")

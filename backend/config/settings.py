@@ -53,7 +53,7 @@ RENDER_EXTERNAL_HOSTNAME = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
 if RENDER_EXTERNAL_HOSTNAME:
     ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 # Later, for the salon's own domain, add on Render:
-#   ALLOWED_HOSTS = cheapandbest.in,www.cheapandbest.in
+#   ALLOWED_HOSTS = cheapandbestwomensalon.in,www.cheapandbestwomensalon.in
 ALLOWED_HOSTS += env_list("ALLOWED_HOSTS")
 
 CSRF_TRUSTED_ORIGINS = ["https://*.onrender.com"]
@@ -63,12 +63,9 @@ CSRF_TRUSTED_ORIGINS += ["https://" + host for host in env_list("ALLOWED_HOSTS")
 # ------------------------------------------------------------------
 # Application definition
 # ------------------------------------------------------------------
+# The public website only READS content. No login, sessions or Django admin here
+# (the admin dashboard is a separate project), so it never needs to write to the database.
 INSTALLED_APPS = [
-    "django.contrib.admin",
-    "django.contrib.auth",
-    "django.contrib.contenttypes",
-    "django.contrib.sessions",
-    "django.contrib.messages",
     "django.contrib.staticfiles",
     "main",
 ]
@@ -76,11 +73,8 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
-    "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
-    "django.contrib.auth.middleware.AuthenticationMiddleware",
-    "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
@@ -94,8 +88,6 @@ TEMPLATES = [
         "OPTIONS": {
             "context_processors": [
                 "django.template.context_processors.request",
-                "django.contrib.auth.context_processors.auth",
-                "django.contrib.messages.context_processors.messages",
             ],
         },
     },
@@ -110,6 +102,7 @@ WSGI_APPLICATION = "config.wsgi.application"
 # Supabase PostgreSQL (Session pooler). The full connection string lives ONLY in
 # backend/.env on your laptop and in Render > Environment, never on GitHub:
 #   DATABASE_URL=postgresql://postgres.<project-ref>:<password>@aws-...pooler.supabase.com:5432/postgres
+# The website code only READS services and reviews (see main/models.py).
 DATABASE_URL = os.environ.get("DATABASE_URL")
 if not DATABASE_URL:
     raise ImproperlyConfigured(
@@ -125,17 +118,6 @@ DATABASES = {
         ssl_require=True,           # always encrypted
     )
 }
-
-
-# ------------------------------------------------------------------
-# Password validation
-# ------------------------------------------------------------------
-AUTH_PASSWORD_VALIDATORS = [
-    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
-    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
-    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
-    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
-]
 
 
 # ------------------------------------------------------------------
@@ -173,3 +155,13 @@ if not DEBUG:
     CSRF_COOKIE_SECURE = True
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Content is cached in memory for 5 minutes (see main/content.py).
+CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache", "LOCATION": "cb-site"}}
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "loggers": {"main": {"handlers": ["console"], "level": "WARNING"}},
+}
