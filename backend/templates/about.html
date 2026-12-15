@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% load static %}<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1851,9 +1851,9 @@ html[lang="ta"] .oc-txt p{line-height:1.55}
       <div class="story-mirror">
         <div class="mirror2">
           <div class="mi-glass">
-          <div class="mi-img on"><img src="https://images.pexels.com/photos/7755207/pexels-photo-7755207.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Hairdresser styling a client&#39;s hair at Cheap &amp; Best ladies salon, Thoothukudi" style="object-position:center 30%" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
+          <div class="mi-img on"><img src="{% static 'main/photos/salon-chair-haircut.jpg' %}" alt="Long, smooth hair after a haircut at Cheap &amp; Best ladies salon, Thoothukudi" style="object-position:center 35%" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
           <div class="mi-img"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=70" alt="Woman receiving a facial at the salon" style="object-position:center 35%" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
-          <div class="mi-img"><img src="https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=700&q=70" alt="Bride in red bridal outfit" style="object-position:center 18%" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
+          <div class="mi-img"><img src="{% static 'main/photos/wings-wall-long-hair.jpg' %}" alt="Customer with long, glossy hair at the Cheap &amp; Best wings wall, Thoothukudi" style="object-position:center 40%" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
             <div class="mi-img mi-logo">
               <div class="mi-w" aria-hidden="true"><div class="l" data-wing="mwl"></div><div class="r" data-wing="mwr"></div></div>
               <div class="mi-in">
@@ -2018,29 +2018,41 @@ html[lang="ta"] .oc-txt p{line-height:1.55}
         <a class="btn btn-primary ig-follow" href="https://www.instagram.com/cheap_and_best_tuty/" target="_blank" rel="noopener"><span data-i18n="ig_follow">Follow</span></a>
       </div>
       <div class="ig-grid">
-      <a class="ig-tile reveal" style="--d:0s" href="https://www.instagram.com/cheap_and_best_tuty/" target="_blank" rel="noopener" aria-label="Instagram: Haircut">
-        <img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=500&q=70" alt="Woman getting her hair cut" style="object-position:center 30%" loading="lazy" decoding="async" onerror="this.style.display='none'">
-        <span class="ig-ov"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.5 12 21 12 21z"/></svg><span data-i18n="s_haircut">Haircut</span></span>
+      <a class="ig-tile reveal" style="--d:0s" href="https://www.instagram.com/cheap_and_best_tuty/" target="_blank" rel="noopener" aria-label="See more on Instagram: Happy customer at the Cheap &amp; Best wings wall">
+        <img src="{% static 'main/photos/ig-1.jpg' %}" alt="Happy customer at the Cheap &amp; Best wings wall, Cheap &amp; Best women's salon, Thoothukudi" style="object-position:center 30%" loading="lazy" decoding="async" onerror="this.style.display='none'">
+        <span class="ig-ov"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.5 12 21 12 21z"/></svg><span>@cheap_and_best_tuty</span></span>
       </a>
-      <a class="ig-tile reveal" style="--d:0.06s" href="https://www.instagram.com/cheap_and_best_tuty/" target="_blank" rel="noopener" aria-label="Instagram: Hair Colouring">
-        <img src="https://images.unsplash.com/photo-1785456411888-c2e842552820?auto=format&fit=crop&w=500&q=70" alt="Long wavy hair with rich colour" style="object-position:center 40%" loading="lazy" decoding="async" onerror="this.style.display='none'">
-        <span class="ig-ov"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.5 12 21 12 21z"/></svg><span data-i18n="s_colour">Hair Colouring</span></span>
+      <a class="ig-tile reveal" style="--d:0.06s" href="https://www.instagram.com/cheap_and_best_tuty/" target="_blank" rel="noopener" aria-label="See more on Instagram: Customer with fresh, styled hair at the wings wall">
+        <img src="{% static 'main/photos/ig-2.jpg' %}" alt="Customer with fresh, styled hair at the wings wall, Cheap &amp; Best women's salon, Thoothukudi" style="object-position:center 35%" loading="lazy" decoding="async" onerror="this.style.display='none'">
+        <span class="ig-ov"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.5 12 21 12 21z"/></svg><span>@cheap_and_best_tuty</span></span>
       </a>
-      <a class="ig-tile reveal" style="--d:0.12s" href="https://www.instagram.com/cheap_and_best_tuty/" target="_blank" rel="noopener" aria-label="Instagram: Bridal Make-up">
-        <img src="https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=500&q=70" alt="Bride in a red bridal outfit" style="object-position:center 18%" loading="lazy" decoding="async" onerror="this.style.display='none'">
-        <span class="ig-ov"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.5 12 21 12 21z"/></svg><span data-i18n="s_bridalmakeup">Bridal Make-up</span></span>
+      <a class="ig-tile reveal" style="--d:0.12s" href="https://www.instagram.com/cheap_and_best_tuty/" target="_blank" rel="noopener" aria-label="See more on Instagram: Little customer after her kids haircut">
+        <img src="{% static 'main/photos/ig-3.jpg' %}" alt="Little customer after her kids haircut, Cheap &amp; Best women's salon, Thoothukudi" style="object-position:center 40%" loading="lazy" decoding="async" onerror="this.style.display='none'">
+        <span class="ig-ov"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.5 12 21 12 21z"/></svg><span>@cheap_and_best_tuty</span></span>
       </a>
-      <a class="ig-tile reveal" style="--d:0.18s" href="https://www.instagram.com/cheap_and_best_tuty/" target="_blank" rel="noopener" aria-label="Instagram: Facials">
-        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=500&q=70" alt="Woman receiving a facial" style="object-position:center 35%" loading="lazy" decoding="async" onerror="this.style.display='none'">
-        <span class="ig-ov"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.5 12 21 12 21z"/></svg><span data-i18n="s_facial">Facials</span></span>
+      <a class="ig-tile reveal" style="--d:0.18s" href="https://www.instagram.com/cheap_and_best_tuty/" target="_blank" rel="noopener" aria-label="See more on Instagram: Young customer at the Cheap &amp; Best wings wall">
+        <img src="{% static 'main/photos/ig-4.jpg' %}" alt="Young customer at the Cheap &amp; Best wings wall, Cheap &amp; Best women's salon, Thoothukudi" style="object-position:center 45%" loading="lazy" decoding="async" onerror="this.style.display='none'">
+        <span class="ig-ov"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.5 12 21 12 21z"/></svg><span>@cheap_and_best_tuty</span></span>
       </a>
-      <a class="ig-tile reveal" style="--d:0.24s" href="https://www.instagram.com/cheap_and_best_tuty/" target="_blank" rel="noopener" aria-label="Instagram: Manicure">
-        <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=500&q=70" alt="Woman getting a manicure at a women's salon" style="object-position:center 50%" loading="lazy" decoding="async" onerror="this.style.display='none'">
-        <span class="ig-ov"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.5 12 21 12 21z"/></svg><span data-i18n="s_mani">Manicure</span></span>
+      <a class="ig-tile reveal" style="--d:0.24s" href="https://www.instagram.com/cheap_and_best_tuty/" target="_blank" rel="noopener" aria-label="See more on Instagram: Smooth, long hair after a hair treatment">
+        <img src="{% static 'main/photos/ig-5.jpg' %}" alt="Smooth, long hair after a hair treatment, Cheap &amp; Best women's salon, Thoothukudi" style="object-position:center 55%" loading="lazy" decoding="async" onerror="this.style.display='none'">
+        <span class="ig-ov"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.5 12 21 12 21z"/></svg><span>@cheap_and_best_tuty</span></span>
       </a>
-      <a class="ig-tile reveal" style="--d:0.3s" href="https://www.instagram.com/cheap_and_best_tuty/" target="_blank" rel="noopener" aria-label="Instagram: Keratin Treatment">
-        <img src="https://images.unsplash.com/photo-1546877625-cb8c71916608?auto=format&fit=crop&w=500&q=70" alt="Woman with glossy, frizz-free hair" style="object-position:center 22%" loading="lazy" decoding="async" onerror="this.style.display='none'">
-        <span class="ig-ov"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.5 12 21 12 21z"/></svg><span data-i18n="s_keratin">Keratin Treatment</span></span>
+      <a class="ig-tile reveal" style="--d:0.30s" href="https://www.instagram.com/cheap_and_best_tuty/" target="_blank" rel="noopener" aria-label="See more on Instagram: Twin sisters after their haircuts at Cheap &amp; Best">
+        <img src="{% static 'main/photos/ig-6.jpg' %}" alt="Twin sisters after their haircuts at Cheap &amp; Best, Cheap &amp; Best women's salon, Thoothukudi" style="object-position:center 40%" loading="lazy" decoding="async" onerror="this.style.display='none'">
+        <span class="ig-ov"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.5 12 21 12 21z"/></svg><span>@cheap_and_best_tuty</span></span>
+      </a>
+      <a class="ig-tile reveal" style="--d:0.36s" href="https://www.instagram.com/cheap_and_best_tuty/" target="_blank" rel="noopener" aria-label="See more on Instagram: Kids haircut at Cheap &amp; Best, Thoothukudi">
+        <img src="{% static 'main/photos/ig-7.jpg' %}" alt="Kids haircut at Cheap &amp; Best, Thoothukudi, Cheap &amp; Best women's salon, Thoothukudi" style="object-position:center 30%" loading="lazy" decoding="async" onerror="this.style.display='none'">
+        <span class="ig-ov"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.5 12 21 12 21z"/></svg><span>@cheap_and_best_tuty</span></span>
+      </a>
+      <a class="ig-tile reveal" style="--d:0.42s" href="https://www.instagram.com/cheap_and_best_tuty/" target="_blank" rel="noopener" aria-label="See more on Instagram: Little customer after a kids haircut">
+        <img src="{% static 'main/photos/ig-8.jpg' %}" alt="Little customer after a kids haircut, Cheap &amp; Best women's salon, Thoothukudi" style="object-position:center 45%" loading="lazy" decoding="async" onerror="this.style.display='none'">
+        <span class="ig-ov"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.5 12 21 12 21z"/></svg><span>@cheap_and_best_tuty</span></span>
+      </a>
+      <a class="ig-tile reveal" style="--d:0.48s" href="https://www.instagram.com/cheap_and_best_tuty/" target="_blank" rel="noopener" aria-label="See more on Instagram: Long, straight hair after a hair treatment">
+        <img src="{% static 'main/photos/ig-9.jpg' %}" alt="Long, straight hair after a hair treatment, Cheap &amp; Best women's salon, Thoothukudi" style="object-position:center 45%" loading="lazy" decoding="async" onerror="this.style.display='none'">
+        <span class="ig-ov"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.5 12 21 12 21z"/></svg><span>@cheap_and_best_tuty</span></span>
       </a>
       </div>
     </div>
